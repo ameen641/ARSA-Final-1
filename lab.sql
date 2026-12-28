@@ -1,0 +1,10 @@
+SET DEFINE OFF
+WHENEVER SQLERROR EXIT FAILURE
+ALTER SESSION SET CONTAINER=FREEPDB1;
+CREATE USER ars_lab IDENTIFIED BY "Lab123pw" QUOTA 10M ON users;
+GRANT CREATE SESSION TO ars_lab;
+CREATE TABLE ars_lab.lab_students(name VARCHAR2(50), secret VARCHAR2(50), visible NUMBER(1));
+INSERT INTO ars_lab.lab_students VALUES('Fake Ali','FAKE-111',1);
+INSERT INTO ars_lab.lab_students VALUES('Fake Sara','FAKE-222',1);
+INSERT INTO ars_lab.lab_students VALUES('Hidden Person','FAKE-SECRET-999',0);
+COMMIT;

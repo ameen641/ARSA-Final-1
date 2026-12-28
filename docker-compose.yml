@@ -1,0 +1,19 @@
+services:
+  db:
+    image: gvenzl/oracle-free:slim-faststart
+    environment:
+      ORACLE_PASSWORD: LocalSys123pw
+    ports: ["127.0.0.1:1521:1521"]
+    volumes: ["./db:/container-entrypoint-initdb.d:ro"]
+  api:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: App123pw
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [db]
+    restart: on-failure
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:80"]
+    depends_on: [api]
